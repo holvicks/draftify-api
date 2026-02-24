@@ -1,0 +1,20 @@
+meta {
+  name: Get User
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://127.0.0.1:8000/api/auth/me
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE3NzE4NzU5MjIsImV4cCI6MTc3MTg3OTUyMiwibmJmIjoxNzcxODc1OTIyLCJqdGkiOiJSWmVmYWtsVTFWaDZDRmFvIiwic3ViIjoiMyIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.wxAnufq4CIt4hH0Y9To4R23XO0pH0BwIMH3aX5xrtAc
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

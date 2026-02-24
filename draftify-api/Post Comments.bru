@@ -1,0 +1,26 @@
+meta {
+  name: Post Comments
+  type: http
+  seq: 9
+}
+
+post {
+  url: http://127.0.0.1:8000/api/posts/1/comments
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE3NzE4ODUxOTAsImV4cCI6MTc3MTg4ODc5MCwibmJmIjoxNzcxODg1MTkwLCJqdGkiOiIwUFp5ek9QRkdRa3VoN08zIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.sIzMfj529zACJF59OcB7qIvCiDJYd9-vCA-VTBN_fHk
+}
+
+body:json {
+  {
+    "content": "This is my comment"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

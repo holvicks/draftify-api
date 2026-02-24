@@ -1,0 +1,16 @@
+meta {
+  name: Get Comments
+  type: http
+  seq: 10
+}
+
+get {
+  url: http://127.0.0.1:8000/api/posts/1/comments
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

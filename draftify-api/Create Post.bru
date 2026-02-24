@@ -1,0 +1,15 @@
+meta {
+  name: Create Post
+  type: http
+  seq: 4
+}
+
+get {
+  url: POST http://127.0.0.1:8000/api/posts
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
