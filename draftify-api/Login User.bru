@@ -6,10 +6,19 @@ meta {
 
 post {
   url: http://127.0.0.1:8000/api/auth/login
-  body: none
+  body: json
   auth: inherit
+}
+
+body:json {
+  {
+    "email": "ayodelepatricia@gmail.com",
+    "password": "AyodelePatrica12"
+  }
+  
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }
