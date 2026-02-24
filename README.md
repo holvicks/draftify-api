@@ -1,59 +1,117 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📖 Blog API (Laravel + JWT)
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="https://raw.githubusercontent.com/laravel/art/master/logo-mark/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-mark-cmyk-red.svg" width="120" alt="Laravel Logo">
 </p>
 
-## About Laravel
+## 🚀 Overview
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+This project is a RESTful Blog API built with Laravel and JWT authentication.  
+It supports user authentication, post management, and comment functionality with proper authorization and validation layers.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The API follows a clean architecture pattern using Controllers, Services, Form Requests, API Resources, and Policies to ensure maintainability and scalability.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 🏗️ Architecture
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+The project is structured using separation of concerns:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Controllers** → Handle HTTP requests and responses
+- **Services** → Contain business logic
+- **Form Requests** → Handle validation
+- **API Resources** → Format JSON responses
+- **Policies** → Handle authorization (Post update/delete)
+- **JWT Authentication** → Secures protected routes
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🔐 Authentication (JWT Based)
 
-### Premium Partners
+All protected routes use:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Endpoints
 
-## Contributing
+| Method | Endpoint | Description |
+|--------|----------|------------|
+| POST | `/api/auth/register` | Register new user |
+| POST | `/api/auth/login` | Login user |
+| POST | `/api/auth/logout` | Logout authenticated user |
+| GET | `/api/auth/me` | Get current authenticated user |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Authentication is powered by **JWT (tymon/jwt-auth)**.
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 📝 Posts Module
 
-## Security Vulnerabilities
+Authenticated users can manage blog posts.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Features
 
-## License
+- Create Post
+- View All Posts
+- View Single Post
+- Update Own Post (Policy Protected)
+- Delete Own Post (Policy Protected)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Post Fields
+
+- `title`
+- `slug`
+- `content`
+- `published_at`
+- `author`
+- `created_at`
+
+### Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|------------|
+| GET | `/api/posts` | Get all posts |
+| POST | `/api/posts` | Create post |
+| GET | `/api/posts/{id}` | Get single post |
+| PUT | `/api/posts/{id}` | Update post |
+| DELETE | `/api/posts/{id}` | Delete post |
+
+---
+
+## 💬 Comments Module
+
+Users can comment on posts.
+
+### Features
+
+- Add comment to post (Authenticated)
+- Fetch comments for a post (Public)
+- Delete comment (Authenticated)
+
+### Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|------------|
+| GET | `/api/posts/{post}/comments` | Get post comments |
+| POST | `/api/posts/{post}/comments` | Add comment |
+| DELETE | `/api/comments/{id}` | Delete comment |
+
+Comments are tied to:
+- A specific post
+- The authenticated user
+
+---
+
+## 🔄 Authorization
+
+Post updates and deletions are protected using Laravel Policies:
+
+- Only the post owner can update
+- Only the post owner can delete
+
+---
+
+## 📦 Installation
+
+1. Clone the repository
+
+```bash
+git clone <your-repo-url>
